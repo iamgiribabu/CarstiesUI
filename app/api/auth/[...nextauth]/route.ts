@@ -1,5 +1,3 @@
-import { handlers } from "@/auth" // Referring to the auth.ts we just created
-
 import NextAuth, { NextAuthOptions } from "next-auth"
 import DuendeIdentityServer6 from 'next-auth/providers/duende-identity-server6';
 
