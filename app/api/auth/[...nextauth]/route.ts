@@ -1,5 +1,5 @@
 import NextAuth, { NextAuthOptions } from "next-auth"
-import DuendeIdentityServer6 from 'next-auth/providers/duende-identity-server6';
+import DuendeIdentityServer6 from "next-auth/providers/duende-identity-server6"
 
 
 export const authOptions: NextAuthOptions = {
@@ -10,8 +10,8 @@ export const authOptions: NextAuthOptions = {
         DuendeIdentityServer6({
             id: 'id-server',
             clientId: 'nextApp',
-            clientSecret: process.env.CLIENT_SECRET!,
-            issuer: process.env.ID_URL,
+            clientSecret: process.env.NEXTAUTH_CLIENT_SECRET!,
+            issuer: process.env.NEXTAUTH_ISSUER_BASE_URL,
             authorization: {params: {scope: 'openid profile auctionApp'}},
             idToken: true
         })

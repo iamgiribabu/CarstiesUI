@@ -6,14 +6,19 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
     DuendeIDS6Provider({
         id : 'id-server',
-        clientId: "nextApp",
-        clientSecret: "secret",
-        issuer: "http://localhost:5001",
+        name: 'Identity Server',
+        type: 'oidc',
+        issuer: process.env.NEXTAUTH_ISSUER_BASE_URL || 'http://localhost:5001',
+        clientId: process.env.NEXTAUTH_CLIENT_ID || 'nextApp',
+        clientSecret: process.env.NEXTAUTH_CLIENT_SECRET || 'secret',
         authorization: { params: { scope: 'openid profile auctionApp' } },
         idToken: true
-    } as OIDCConfig<Profile>),
+    } as OIDCConfig<Omit<Profile, 'username'>>),
   ],
   callbacks: {
+    async authorized({auth}){
+      return !!auth
+    },
     async jwt ({ token, profile }) {
       if (profile) {
         token.username = profile.username;
@@ -25,5 +30,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.username = token.username;
       }
       return session;
+    }
   }
 })
